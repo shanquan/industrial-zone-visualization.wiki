@@ -18,14 +18,11 @@
 
 ## Add One Page
 1. Firstly add the page information in `router.js`,create your Companent.vue in `views` directory, just like normal vue project
-2. Secondly add menu config in `mobileList` or `menuList` of file `main.js`.It's designed that `mobileList` contains all the mobile pages, `menuList` contains all the web pages, Adding page config in both of them will make the page available for both mobile and web platform.
+2. Secondly add menu config in `mobileList` or `menuList` of file `menu.js`.It's designed that `mobileList` contains all the mobile pages, `menuList` contains all the web pages, Adding page config in both of them will make the page available for both mobile and web platform.
 3. Notice that the `hybridPda` project use `cordova-plugin-nativeview` to load native android activities.
   
 ## Tasks
-- Add one page for both web and mobile, just like page stockAdust
-- Add some logic and api for the page(requirements will be ready soon).
-- Add a table for page mainBoms, fetch data for it.
-- build a cordova app(challenging task)
+see [appdev/interview](http://10.12.5.188:10023/appdev/interview/tree/frontend#开发任务)
 
 ## Todo
 - `.http` definition optimization and supplement
