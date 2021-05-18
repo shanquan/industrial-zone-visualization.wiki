@@ -38,7 +38,7 @@ this.$http.getList("api/vm/bydBdFactory", formParams)
 });
 ```
 
-### no model param
+### ~~no model param~~
 
 接口（最后一级）子路径唯一（不会重复）时，使用子路径名作为函数名即可，可使用统一路径前缀`mes_url`
 
@@ -50,4 +50,11 @@ saveRouteFlow(data){
     let promise = axios.post(`${mes_url}mesRoute/saveRouteFlow`, data);
     return promise;
 }
+```
+
+### 直接使用axios
+`api.js export`中添加`axios`, 对于除`getList,getPage,getById,save,updateById,removeById`通用接口，其余接口建议不必再修改`api.js`文件, 可直接使用`this.$http.axios`发起请求：
+```vue
+// 以上面的saveRouteFlow接口为例
+this.$http.axios.post(`${this.$http.mes_url}mesRoute/saveRouteFlow`, data).then(res=>{})
 ```
