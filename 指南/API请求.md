@@ -58,3 +58,21 @@ saveRouteFlow(data){
 // 以上面的saveRouteFlow接口为例
 this.$http.axios.post(`${this.$http.mes_url}mesRoute/saveRouteFlow`, data).then(res=>{})
 ```
+
+### POST方法实现excel导出
+对于参数中存在`textarea`多行输入的导出接口，因为GET方法存在内容长度限制，所以建议使用POST方法实现导出，请求时设置`responseType: 'blob'`, 获取数据后利用`<a>`实现下载导出，示例如下：
+```
+// template
+<a id="aExport" href="#" target="_blank" class="hide"></a>
+// js
+this.$http.axios.post(`${this.$http.mes_url}mesTraceabilityReport/exportNew`,formParams,{
+        responseType: 'blob'
+      }).then(res=>{
+          const blob = new Blob([res])
+          let $a = document.getElementById("aExport")
+          $a.download = 'traceability报表.xlsx'
+          $a.href = URL.createObjectURL(blob)
+          $a.click()
+          URL.revokeObjectURL($a.href);
+      })
+```
