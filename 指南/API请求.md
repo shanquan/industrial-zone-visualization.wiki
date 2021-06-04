@@ -61,7 +61,7 @@ this.$http.axios.post(`${this.$http.mes_url}mesRoute/saveRouteFlow`, data).then(
 
 ### POST方法实现excel导出
 对于参数中存在`textarea`多行输入的导出接口，因为GET方法存在内容长度限制，所以建议使用POST方法实现导出，请求时设置`responseType: 'blob'`, 获取数据后利用`<a>`实现下载导出，示例如下：
-```
+```md
 // template
 <a id="aExport" href="#" target="_blank" class="hide"></a>
 // js
@@ -75,4 +75,16 @@ this.$http.axios.post(`${this.$http.mes_url}mesTraceabilityReport/exportNew`,for
           $a.click()
           URL.revokeObjectURL($a.href);
       })
+```
+
+### async/await
+使用`async/await`语法糖，可同步方式写异步调用，示例：
+```js
+async function login(){
+    let res1 = await this.$http.login();
+    // 如果报错，后面不会执行
+    console.log(res1);
+    let res2 = await this.$http.getConfig();
+    console.log(res2);
+}
 ```
