@@ -88,3 +88,15 @@ async function login(){
     console.log(res2);
 }
 ```
+
+### axios创建实例
+ref: <http://www.axios-js.com/zh-cn/docs/#创建实例>
+
+```js
+import axios from 'axios'
+const axiosIns = axios.create({
+  baseURL: '/',
+  headers: {'Content-Type': 'application/json'}
+})
+axiosIns.post().then()
+```
