@@ -40,7 +40,7 @@ filterMethod(qs){
 }
 ```
 
-3. 当**数据量>10万**时，建议通过接口查询列表，不在页面缓存列表，只能通过输入字符每次调接口查询匹配列表（对接口的调用次数增加）
+3. 当**数据量>10万**时，建议通过接口查询列表，不在页面缓存列表，通过输入字符每次调接口查询匹配列表（对接口的调用次数会有所增加）
 ```html
 <el-select filterable remote :remote-method="remoteMethod" v-model="checkListDefines.shoporders" multiple clearable :placeholder="$t('pleaseSelect')">
   <el-option
