@@ -1,0 +1,66 @@
+下拉列表是页面中比较容易产生性能问题的点，以ElementUI中的`el-select`为例进行说明（其他框架同理），有以下三种实现方式：
+
+1. 最简单，页面加载时调接口获取所有数据直接加载，适合**数据量不超过200条**
+```html
+<el-select v-model="form.shoporder" clearable filterable>
+    <el-option
+    v-for="shoporder in shoporderList"
+    :key="shoporder.id"
+    :label="shoporder.shoporder"
+    :value="shoporder.shoporder">
+    </el-option>
+</el-select>
+```
+```js
+this.$http.getList("mesShoporder", {}).then((res) => {
+  this.shoporderList = res.DATA;
+});
+```
+
+2. 当**数据量在1千~2万之间**时，页面生成大量dom，会影响性能。所以缓存列表数据，需要增加条件筛选，每次仅显示30条左右。代码示例如下：
+```html
+<el-select filterable :filter-method="filterMethod" v-model="checkListDefines.shoporders" multiple clearable :placeholder="$t('pleaseSelect')">
+  <el-option
+    v-for="item in filterList"
+    :key="item.id"
+    :label="item.shoporder"
+    :value="item.shoporder">
+  </el-option>
+</el-select>
+```
+```js
+this.$http.getList("mesShoporder", {}).then(res=>{
+  this.shoporderList = res.DATA
+  // 获取数据后缓存，默认只显示前30条
+  this.filterList = this.shoporderList.slice(0,30)
+})
+// 添加过滤器，输入查询字符串后，进行匹配并显示匹配结果
+filterMethod(qs){
+  this.filterList = qs ? this.shoporderList.filter(el=>{return el.shoporder.indexOf(qs)>-1}):this.shoporderList.slice(0,30);
+}
+```
+
+3. 当**数据量>10万**时，建议通过接口查询列表，不在页面缓存列表，只能通过输入字符每次调接口查询匹配列表（对接口的调用次数增加）
+```html
+<el-select filterable remote :remote-method="remoteMethod" v-model="checkListDefines.shoporders" multiple clearable :placeholder="$t('pleaseSelect')">
+  <el-option
+    v-for="item in shoporderList"
+    :key="item.id"
+    :label="item.shoporder"
+    :value="item.shoporder">
+  </el-option>
+</el-select>
+```
+```js
+remoteMethod(qs) {
+  if (qs !== '') {
+    this.$http.getList("mesShoporder", {
+      shoporder: qs
+    }).then(res=>{
+      this.shoporderList = res.DATA
+    })
+  } else {
+    this.shoporderList = [];
+  }
+}
+```
