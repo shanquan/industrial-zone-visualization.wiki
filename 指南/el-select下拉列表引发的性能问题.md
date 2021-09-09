@@ -36,7 +36,7 @@ this.$http.getList("mesShoporder", {}).then(res=>{
 })
 // 添加过滤器，输入查询字符串后，进行匹配并显示匹配结果
 filterMethod(qs){
-  this.filterList = qs ? this.shoporderList.filter(el=>{return el.shoporder.indexOf(qs)>-1}):this.shoporderList.slice(0,30);
+  this.filterList = qs ? this.shoporderList.filter(el=>{return el.shoporder.indexOf(qs)>-1}).slice(0,30):this.shoporderList.slice(0,30);
 }
 ```
 
