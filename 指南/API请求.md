@@ -1,59 +1,5 @@
-## Mock Dev
-
-In file `app.js`:
-- Development: set `mock` to `true`
-- Production: set `mock` to `false`
-
-`mock`数据位于`public/mock`文件夹下，默认文件名称为其对应接口名称的后两级，比如`user/api/login`接口的模拟数据文件名为`api_login`
-
-### change baseUrl
-
-when `mock` is set to `false`, you can set baseUrl in login page with query `baseUrl`. 
-
-example: `http://localhost:8080/mes3/login?baseUrl=http://localhost:10001/`
-
-### set model as a specific url
-
-当多个接口路径共用一个子路径名称时，可设置`model`参数，比如基础数据的增删改查接口，其他情况可不用`model`参数。
-原先项目对`model`进行了限制，但限制增加了复杂度并减少了灵活性，所以自[commit](711ced071cdb415d59ecd20fd9252ab799b2a88e)起基础数据的增删改查接口不再对`model`进行校验
-
-for example: 
-```js
-// api.js
-getList(model, data) {
-    data = data || {}
-    let url = MODELS.includes(model)?mes_url+model:model;
-    let promise = axios.post(`${url}/getList`, data);
-    return promise;
-}
-// model as a specific url in *.vue
-this.$http.getList("http://10.12.6.188:10000/api/vm/bydBdFactory/", formParams)
-.then((response) => {
-    this.list = response.DATA;
-});
-// model not included in MODLES
-this.$http.getList("api/vm/bydBdFactory", formParams)
-.then((response) => {
-    this.list = response.DATA;
-});
-```
-
-### ~~no model param~~
-
-接口（最后一级）子路径唯一（不会重复）时，使用子路径名作为函数名即可，可使用统一路径前缀`mes_url`
-
-for example:
-```js
-//path: mes/api/mesRoute/saveRouteFlow
-//无须设置model参数或在MODELS中添加mesRoute
-saveRouteFlow(data){
-    let promise = axios.post(`${mes_url}mesRoute/saveRouteFlow`, data);
-    return promise;
-}
-```
-
 ### 直接使用axios
-`api.js export`中添加`axios`, 对于除`getList,getPage,getById,save,updateById,removeById`通用接口，其余接口建议不必再修改`api.js`文件, 可直接使用`this.$http.axios`发起请求：
+`api.js export`中添加了`axios`, 建议不必再修改`api.js`文件, 可直接使用`this.$http.axios`发起请求：
 ```vue
 // 以上面的saveRouteFlow接口为例
 this.$http.axios.post(`${this.$http.mes_url}mesRoute/saveRouteFlow`, data).then(res=>{})
@@ -99,4 +45,63 @@ const axiosIns = axios.create({
   headers: {'Content-Type': 'application/json'}
 })
 axiosIns.post().then()
+```
+
+### ~~Mock Dev~~
+**已弃用，后端开发人员直接修改`api.js`中`baseUrl`为本地开发端口即可**
+
+**前端开发人员可参考`views/report/uphHoursReport.vue`中的`getMockFile`函数使用模拟接口数据调试**
+
+In file `app.js`:
+- Development: set `mock` to `true`
+- Production: set `mock` to `false`
+
+`mock`数据位于`public/mock`文件夹下，默认文件名称为其对应接口名称的后两级，比如`user/api/login`接口的模拟数据文件名为`api_login`
+
+### change baseUrl
+
+when `mock` is set to `false`, you can set baseUrl in login page with query `baseUrl`. 
+
+example: `http://localhost:8080/mes3/login?baseUrl=http://localhost:10001/`
+
+### ~~set model as a specific url~~
+已弃用，请参考[直接使用axios](### 直接使用axios)
+
+当多个接口路径共用一个子路径名称时，可设置`model`参数，比如基础数据的增删改查接口，其他情况可不用`model`参数。
+原先项目对`model`进行了限制，但限制增加了复杂度并减少了灵活性，所以自[commit](711ced071cdb415d59ecd20fd9252ab799b2a88e)起基础数据的增删改查接口不再对`model`进行校验
+
+for example: 
+```js
+// api.js
+getList(model, data) {
+    data = data || {}
+    let url = MODELS.includes(model)?mes_url+model:model;
+    let promise = axios.post(`${url}/getList`, data);
+    return promise;
+}
+// model as a specific url in *.vue
+this.$http.getList("http://10.12.6.188:10000/api/vm/bydBdFactory/", formParams)
+.then((response) => {
+    this.list = response.DATA;
+});
+// model not included in MODLES
+this.$http.getList("api/vm/bydBdFactory", formParams)
+.then((response) => {
+    this.list = response.DATA;
+});
+```
+
+### ~~no model param~~
+已弃用，请参考[直接使用axios](### 直接使用axios)
+
+接口（最后一级）子路径唯一（不会重复）时，使用子路径名作为函数名即可，可使用统一路径前缀`mes_url`
+
+for example:
+```js
+//path: mes/api/mesRoute/saveRouteFlow
+//无须设置model参数或在MODELS中添加mesRoute
+saveRouteFlow(data){
+    let promise = axios.post(`${mes_url}mesRoute/saveRouteFlow`, data);
+    return promise;
+}
 ```
