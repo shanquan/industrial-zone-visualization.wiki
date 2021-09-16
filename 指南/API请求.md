@@ -1,5 +1,5 @@
 ### 直接使用axios
-`api.js export`中添加了`axios`, 建议不必再修改`api.js`文件, 可直接使用`this.$http.axios`发起请求：
+`api.js export`中添加了`axios`, 建议不必再修改`api.js`文件中的`MODLES`(容易引起合并冲突), 可直接使用`this.$http.axios`发起请求：
 ```vue
 // 以上面的saveRouteFlow接口为例
 this.$http.axios.post(`${this.$http.mes_url}mesRoute/saveRouteFlow`, data).then(res=>{})
@@ -92,7 +92,7 @@ this.$http.getList("api/vm/bydBdFactory", formParams)
 ```
 
 ### ~~no model param~~
-已弃用，请参考[直接使用axios](### 直接使用axios)
+已弃用，请参考[直接使用axios](#直接使用axios)
 
 接口（最后一级）子路径唯一（不会重复）时，使用子路径名作为函数名即可，可使用统一路径前缀`mes_url`
 
