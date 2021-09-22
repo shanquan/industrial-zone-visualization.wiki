@@ -2,7 +2,7 @@
 
 1. 最简单，页面加载时调接口获取所有数据直接加载，适合**数据量不超过200条**
 ```html
-<el-select v-model="form.shoporder" clearable filterable>
+<el-select v-model="form.shoporder" :loading="shoporderLoading" clearable filterable>
     <el-option
     v-for="shoporder in shoporderList"
     :key="shoporder.id"
@@ -12,8 +12,12 @@
 </el-select>
 ```
 ```js
+//... 默认值：true
+shoporderLoading: true
+//...
 this.$http.getList("mesShoporder", {}).then((res) => {
   this.shoporderList = res.DATA;
+  this.shoporderLoading = false;
 });
 ```
 
