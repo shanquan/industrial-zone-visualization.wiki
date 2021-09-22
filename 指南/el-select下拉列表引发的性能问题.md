@@ -64,3 +64,13 @@ remoteMethod(qs) {
   }
 }
 ```
+
+### pitfall
+如遇到输入字符被自动清空的情况，需检查`:key`值存在且唯一。例如`getDistinctMatNo`接口返回数据的id均为null,以下代码会引发此类问题：
+```html
+<el-select filterable clearable :filter-method="matsFilterMethod" v-model="editForm.rawMatNo" :disabled="form.usedFlag=='Y'&&editForm.id!=''"
+:placeholder="$t('pleaseSelect')" @change="setVersion">
+   <!-- matNo.id为null且存在重复，改为matNo.matNo后正常 -->      
+  <el-option v-for="matNo in matsFilter" :key="matNo.id" :label="matNo.matNo" :value="matNo.matNo"></el-option>
+</el-select>
+```
