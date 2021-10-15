@@ -36,15 +36,26 @@ this.$http.getList("mesShoporder", {}).then((res) => {
 this.$http.getList("mesShoporder", {}).then(res=>{
   this.shoporderList = res.DATA
   // 获取数据后缓存，默认只显示前30条
-  this.filterList = this.shoporderList.slice(0,30)
+  this.filterList = this.shoporderList.filter((el,idx)=>{
+      return idx<30 || el.shoporder == this.form.shoporder
+  })
+  // PS：编辑页面中，当下拉框的显示值与绑定值不同时，需要在列表中添加已选的值。以物料组为例：
+  // this.listMatGroupsFilter = this.listMatGroups.filter((el,idx)=>{
+  //        return idx<30 || el.id == this.form.matGroupName
+  //      })
 })
 // 添加过滤器，输入查询字符串后，进行匹配并显示匹配结果
 filterMethod(qs){
-  this.filterList = qs ? this.shoporderList.filter(el=>{return el.shoporder.indexOf(qs)>-1}).slice(0,30):this.shoporderList.slice(0,30);
+  this.filterList = qs ? this.shoporderList.filter(el=>{return 
+  el.shoporder.indexOf(qs)>-1}).slice(0,30):this.shoporderList.slice(0,30)
+  // PS：编辑页面中，当下拉框的显示值与绑定值不同时，需要在列表中添加已选的值。以物料组为例：
+  // this.listMatGroupsFilter = qs ? this.listMatGroups.filter(el=>{return el.name.indexOf(qs)>-1}).slice(0,30) : this.listMatGroups.filter((el,idx)=>{
+  //        return idx<30 || el.id == this.form.matGroupName
+  //  });
 }
 ```
 
-3. 当**数据量>10万**时，建议通过接口查询列表，不在页面缓存列表，通过输入字符每次调接口查询匹配列表（对接口的调用次数会有所增加）
+3. 当**数据量>10万**时，建议通过接口查询列表，不在页面缓存列表，通过输入字符每次调getPage接口查询匹配列表（对接口的调用次数会有所增加）
 ```html
 <el-select filterable remote :remote-method="remoteMethod" v-model="checkListDefines.shoporders" multiple clearable :placeholder="$t('pleaseSelect')">
   <el-option
@@ -58,9 +69,9 @@ filterMethod(qs){
 ```js
 remoteMethod(qs) {
   if (qs !== '') {
-    this.$http.getList("mesShoporder", {
+    this.$http.getPage("mesShoporder", {
       shoporder: qs
-    }).then(res=>{
+    },1,30).then(res=>{
       this.shoporderList = res.DATA
     })
   } else {
