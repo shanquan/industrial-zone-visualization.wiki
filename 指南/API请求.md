@@ -1,8 +1,14 @@
 ### 直接使用axios
-`api.js export`中添加了`axios`, 建议不必再修改`api.js`文件中的`MODLES`(容易引起合并冲突), 可直接使用`this.$http.axios`发起请求：
+`api.js export`中添加了`axios`, 建议不必再修改`api.js`文件中的`MODLES`或新增请求方法(容易引起合并冲突)，可直接使用`this.$http.axios`发起请求：
 ```vue
-// 以上面的saveRouteFlow接口为例
+// getPage\getList等公共借口方法，传递路径前缀ms_url调用
+this.$http.getList(`${this.$http.ms_url}standardUph`, formParams)
+.then((response) => {
+    this.list = response.DATA;
+});
+// 以saveRouteFlow接口为例，直接使用axios调用：
 this.$http.axios.post(`${this.$http.mes_url}mesRoute/saveRouteFlow`, data).then(res=>{})
+
 ```
 
 ### POST方法实现excel导出
@@ -75,7 +81,7 @@ for example:
 // api.js
 getList(model, data) {
     data = data || {}
-    let url = MODELS.includes(model)?mes_url+model:model;
+    let url = model.includes('/')?model:mes_url+model;
     let promise = axios.post(`${url}/getList`, data);
     return promise;
 }
