@@ -37,7 +37,7 @@ this.$http.getList("mesShoporder", {}).then(res=>{
   this.shoporderList = res.DATA
   // 获取数据后缓存，默认只显示前30条
   this.filterList = this.shoporderList.slice(0,30)
-  // PS：编辑页面中，当下拉框的显示值与绑定值不同时，需要在列表中添加已选的值。以物料组为例：
+  // PS：编辑页面中，当下拉框的显示值与绑定值不同时，需要在列表中添加已选的值。以物料组为例：（全局搜`this.$http.getList("mesMatGroups"`）
   // this.listMatGroupsFilter = this.listMatGroups.filter((el,idx)=>{
   //        return idx<30 || el.id == this.form.matGroupName
   //      })
