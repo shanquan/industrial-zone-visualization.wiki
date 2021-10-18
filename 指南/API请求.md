@@ -75,8 +75,8 @@ example: `http://localhost:8080/mes3/login?baseUrl=http://localhost:10001/`
 ### ~~set model as a specific url~~
 已弃用，请参考[直接使用axios](### 直接使用axios)
 
-～～当多个接口路径共用一个子路径名称时，可设置`model`参数，比如基础数据的增删改查接口，其他情况可不用`model`参数。
-原先项目对`model`进行了限制，但限制增加了复杂度并减少了灵活性，所以自[commit](711ced071cdb415d59ecd20fd9252ab799b2a88e)起基础数据的增删改查接口不再对`model`进行校验～～
+~~当多个接口路径共用一个子路径名称时，可设置`model`参数，比如基础数据的增删改查接口，其他情况可不用`model`参数。
+原先项目对`model`进行了限制，但限制增加了复杂度并减少了灵活性，所以自[commit](711ced071cdb415d59ecd20fd9252ab799b2a88e)起基础数据的增删改查接口不再对`model`进行校验~~
 
 for example: 
 ```js
@@ -102,4 +102,4 @@ this.$http.getList("api/vm/bydBdFactory", formParams)
 ### ~~no model param~~
 已弃用，请参考[直接使用axios](#直接使用axios)
 
-～～接口（最后一级）子路径唯一（不会重复）时，使用子路径名作为函数名即可，可使用统一路径前缀`mes_url`～～
+~~接口（最后一级）子路径唯一（不会重复）时，使用子路径名作为函数名即可，可使用统一路径前缀`mes_url`~~
