@@ -29,6 +29,34 @@ this.$http.axios.post(`${this.$http.mes_url}mesTraceabilityReport/exportNew`,for
       })
 ```
 
+### promptError配置
+`api.js`中的`promptError`配置用于接口报错后的处理方式，web模式（系统默认）为`true`,即自动弹窗报错，如不需要弹窗报错则将接口名称加入`BYPASS`数组中；
+
+客户端模式，为方便报错后快速扫描，`promptError`配置改为`false`, 即客户端模式下所有接口报错都需要代码中捕获进行处理，示例如下：
+```js
+this.$http.login(user).then(response => {
+//...RESULT:PASS，正常流程
+}).catch(err=>{
+//...异常
+// 如果CODE==-1, 提示接口报错
+   this.errMsg = `api/login${this.$t("L00034")}: ${err.MESSAGE}`
+// 如果CODE>=0, 提示请求失败
+   this.errMsg = `api/login:${err.CODE}: ${err.MESSAGE}`
+});
+/**
+ * 异常捕获err格式如下：
+ * {
+ * "CODE",
+ * "MESSAGE",
+ * "URL"
+ * }
+ * CODE类型说明：
+ * CODE: 0 或404,500等，服务器或网络连接问题
+ * CODE: -1 接口报错，RESULT:FAIL
+ * CODE: -2 JSON解析错误，返回非JSON格式
+ */
+```
+
 ### async/await
 使用`async/await`语法糖，可同步方式写异步调用，示例：
 ```js
