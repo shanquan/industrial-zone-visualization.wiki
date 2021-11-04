@@ -30,10 +30,12 @@ this.$http.axios.post(`${this.$http.mes_url}mesTraceabilityReport/exportNew`,for
 ```
 
 ### promptError配置
-`api.js`中的`promptError`配置用于接口报错后的处理方式，web模式（系统默认）为`true`,即自动弹窗报错，如不需要弹窗报错则将接口名称加入`BYPASS`数组中；
+`api.js`中的`promptError`配置用于接口报错后的处理方式，web模式（系统默认）为`true`,即自动弹窗报错，~~如不需要弹窗报错则将接口名称加入`BYPASS`数组中；~~ (仅适用flames-web项目，新模板中已取消BYPASS)
 
 客户端模式，为方便报错后快速扫描，`promptError`配置改为`false`, 即客户端模式下所有接口报错都需要代码中捕获进行处理，示例如下：
 ```js
+this.$http.showLoading = true // 显示加载框
+this.$http.showError = false // 不在拦截器中提示错误，需要手动处理错误（新模板支持）
 this.$http.login(user).then(response => {
 //...RESULT:PASS，正常流程
 }).catch(err=>{
