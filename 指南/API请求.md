@@ -17,6 +17,7 @@ this.$http.axios.post(`${this.$http.mes_url}mesRoute/saveRouteFlow`, data).then(
 // template
 <a id="aExport" href="#" target="_blank" class="hide"></a>
 // js
+this.$http.showLoading = true; // 防止用户重复操作导出
 this.$http.axios.post(`${this.$http.mes_url}mesTraceabilityReport/exportNew`,formParams,{
         responseType: 'blob'
       }).then(res=>{
