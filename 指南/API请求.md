@@ -19,6 +19,23 @@ proxy: {
             }
         }
 ```
+前端代码使用测试服务器配置如下：
+```js
+process.env.VUE_APP_DEV = "http://10.12.5.188:20003/"
+process.env.VUE_APP_LOCAL = "http://127.0.0.1:10020/"
+//...
+proxy: {
+            '/user/*': {
+                target: process.env.VUE_APP_DEV,
+                ws: true,
+                changeOrigin: true
+            },
+            '/zatanna/*': {
+                target: process.env.VUE_APP_DEV,
+                changeOrigin: true
+            }
+        }
+```
 ### 直接使用axios
 `api.js export`中添加了`axios`, 建议不必再修改`api.js`文件中的`MODLES`或新增请求方法(容易引起合并冲突)，可直接使用`this.$http.axios`发起请求：
 ```vue
