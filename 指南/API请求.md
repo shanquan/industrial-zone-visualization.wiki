@@ -36,6 +36,8 @@ proxy: {
             }
         }
 ```
+说明：这种方式下所有接口均经过`nodejs`进行了一次代理，所以加载慢的接口`timeout`时间不再是axios里的配置值，需要增加配置devServer里的timeout
+
 ### 直接使用axios
 `api.js export`中添加了`axios`, 建议不必再修改`api.js`文件中的`MODLES`或新增请求方法(容易引起合并冲突)，可直接使用`this.$http.axios`发起请求：
 ```vue
