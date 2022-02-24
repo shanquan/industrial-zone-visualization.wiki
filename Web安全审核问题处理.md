@@ -5,11 +5,14 @@
 注： 需后端接口修改发布后，前端和客户端再修改发布
 
 ### 后端修改方案
-1. `login`,`resetPwd`,`changePwd`接口密码校验时，假定`pwdParam`为接口参数中的密码，`pwdDb`为用户表中存储的密码数据(已MD5加密)，按以下兼容逻辑处理：
+假定明文密码A，经过加密方式P加密一次后的密文为A1， A1再经过相同加密方式P加密一次后的密文是A2.
+1. `login`,`resetPwd`,`changePwd`接口密码校验时，假定`pwdParam`为接口参数中的密码，`pwdDb`为用户表中存储的密码数据(已加密)，按以下兼容逻辑处理：
 ```
-if(pwdParam == pwdDb){
+if(pwdParam == pwdDb){ // pwdParam=A1, pwdDb=A1
     return true
-}else if(MD5(pwdParam+salt) == pwdDb){
+}else if(P(pwdParam) == pwdDb){ // pwdParam=A, pwdDb = A1 或 pwdParam=A1, pwdDb=A2
+    return true
+}else if(P(P(pwdParam)) == pwdDb){ // pwdParam=A, pwdDb = A2
     return true
 }else{ 
     return false
