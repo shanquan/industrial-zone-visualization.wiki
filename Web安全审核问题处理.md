@@ -5,14 +5,11 @@
 注： 需后端接口修改发布后，前端和客户端再修改发布
 
 ### 后端修改方案
-1. `login`,`resetPwd`,`changePwd`接口密码校验时，假定`pwdParam`为接口参数中的密码，`pwdDb`为用户表中存储的密码数据，按以下兼容逻辑处理：
+1. `login`,`resetPwd`,`changePwd`接口密码校验时，假定`pwdParam`为接口参数中的密码，`pwdDb`为用户表中存储的密码数据(已MD5加密)，按以下兼容逻辑处理：
 ```
 if(pwdParam == pwdDb){
     return true
-}else if(pwdParam == MD5(pwdDb)){
-    // 修改用户的密码为MD5处理后的密码
-    return true
-}else if(MD5(pwdParam) == pwdDb){
+}else if(MD5(pwdParam+salt) == pwdDb){
     return true
 }else{ 
     return false
@@ -36,6 +33,12 @@ if(pwdParam == pwdDb){
 ```
 
 ### 前端代码修改
-详见[commit-795936c7](http://10.12.5.188:10023/appdev/interview/commit/795936c78cb0cdc4baff14937bc68e2ef75be385)和[commit-ead5f2a0](http://10.12.5.188:10023/appdev/interview/commit/ead5f2a05237fc878f394867fd6ce6e8fed2a56b)
+1. `main.js`中设置`salt: 'BYD'`
+2. `login`,`resetPwd`,`changePwd`,`mesSysUser.vue`添加password传参加密，代理示例：
+```js
+import {MD5} from 'crypto-js';
+//...
+password: MD5(this.form.pwd+this.$root.salt).toString()
+//...
 
 
