@@ -70,7 +70,7 @@ remoteMethod(qs) {
     this.$http.getPage("mesShoporder", {
       shoporder: qs
     },1,30).then(res=>{
-      this.shoporderList = res.DATA
+      this.shoporderList = res.DATA.page
     })
   } else {
     this.shoporderList = [];
