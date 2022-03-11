@@ -1,3 +1,5 @@
+![screenshot](/uploads/37e4b73ccce6dd4a750ea0cc0c1191f2/screenshot.gif)
+
 ## 组件QuerySelector
 `QuerySelector.vue`
 ```vue
