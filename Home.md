@@ -17,6 +17,8 @@
 
 ### 看板
 - [Ionic看板开发规范及注意事项](看板/Ionic看板开发规范及注意事项)
+- [AngularJS echarts封装@todo](看板/AngularJS echarts封装)
+
 ### [其他](指南/其他)
 
 ## English
