@@ -172,10 +172,12 @@ var modelList = [
                   return MainModules[i].url;
               }
           }
-          // 在dashboard的前7个看板内有选中看板
-          for (var i = 0; i < 8; i++) {
-              if (MainModules[i].checked) {
+          // 如果前面有选中看板
+          for (var i = 0; i < moduleId; i++) {
+              if (MainModules[i].checked&&i<8) {
                   return 'menu.dashboard';
+              }else if(MainModules[i].checked&&MainModules[i].url){
+                return MainModules[i].url;
               }
           }
           return $state.current.name
