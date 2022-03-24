@@ -98,9 +98,58 @@ var modelList = [
 })
 ```
 
-2. 控制器参考以下模板
+2. 看板文件结构优化
+
+每个看板controller、service使用单独的文件，前缀和html模板文件相同名，路径也统放在templates文件夹下，示例：
+- templats
+    - name.html
+    - nameCtrl.js
+    - nameSrv.js
+
+模板示例：
+name.html
+```html
+<!-- 
+    @author 
+    @since 
+    @description XX 看板
+ -->
+<ion-view view-title="{{title}}">
+<ion-nav-bar class=" bar-positive" align-title="center">
+  <ion-nav-buttons side="left">
+      <button tabindex="3"
+          style="background-image:url(img/byd_white.png);background-size: 100% 100%; width: 90px;height: 60px;"
+          class="button-clear bgbtn" menu-toggle="center">
+      </button>
+      <span ng-show='hasNewer' class="badge badge-assertive"
+          style='height:22px;position:relative;left:-16px;top:2px'>New</span>
+      <div style="position: relative;width: 160px;">
+          <label class="item item-input input-right"
+              style="margin: 0;padding: 0;border: 0;float: left;height: 100%;background: #387EF5;">
+              <button tabindex="14" class="button button-clear bgbtn"
+                  style="font-size: 16px;">{{dateTime}}</button>
+          </label>
+      </div>
+  </ion-nav-buttons>
+  <ion-nav-buttons side="right">
+    <button tabindex="4" class="button button-clear bgbtn" style="font-size: 25px;">{{lefttime}}S</button>
+    <button class="button button-icon button-clear bgbtn"
+        ng-class="{false: 'ion-play', true: 'ion-pause'}[start]" ng-click='playORstop(start)'></button>
+</ion-nav-buttons>
+  </ion-nav-bar>
+  <ion-content scroll="false" style="margin-top: 16px;">
+    
+  </ion-content>
+</ion-view>
+<style type="text/css">
+</style>
+```
+
+nameCtrl.js
 ```js
 /**
+* @author 
+* @since 
 * @namespace  templateCtrl
 * @description BG新增看板示例
 * @memberOf controllers
@@ -108,6 +157,8 @@ var modelList = [
 * 1. 接口请求使用network
 * 2. 图表配置等数据服务使用看板独立Service（templateCtrl），如不需要则不用
 */
+angular.module('templateCtrl', [])
+
 .controller('templateCtrl', function($scope, $state, $q,$interval, $rootScope, Utl,network,freshRate,productboardService,templateService) {
   $scope.hasNewer = productboardService.hasNewer;
   $rootScope.$on('$checkUpdated', function() {
@@ -207,6 +258,36 @@ var modelList = [
   // 初始化
   initView();
 })
+```
+
+nameSrv.js, 非必需
+```js
+/**
+ * XX看板服务，存放图表配置等数据服务
+ * @author
+ * @since
+ * @description 非必需
+ */
+angular.module('templateSrv', [])
+
+.factory('templateService', function() {
+    return {
+    }
+})
+```
+
+#### 模块文件导入
+1. index.html中引入源文件
+```html
+    <!-- <script src="js/services.js"></script> ...  -->
+ 
+    <script src="templates/templateCtrl.js"></script>
+    <script src="templates/templateSrv.js"></script>
+```
+2. controllers.js和services.js模块中注入依赖模块
+```js
+angular.module('app.controllers', ['templateCtrl'])
+angular.module('app.services', ['templateSrv'])
 ```
 
 
