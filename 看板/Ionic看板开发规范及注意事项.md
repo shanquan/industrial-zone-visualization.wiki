@@ -101,7 +101,7 @@ var modelList = [
 2. 看板文件结构优化
 
 每个看板controller、service使用单独的文件，前缀和html模板文件相同名，路径也统放在templates文件夹下，示例：
-- templats
+- templates
     - name.html
     - nameCtrl.js
     - nameSrv.js
