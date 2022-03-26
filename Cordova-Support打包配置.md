@@ -28,3 +28,6 @@ get android project: <br>
 .ios .rotate-90{transform: rotate(-90deg);-webkit-transform: rotate(-90deg);width:150px;height:113px;}
 .ios .rotate180{transform: rotate(180deg);-webkit-transform: rotate(180deg);}
 ```
+
+### APP仅支持SPA模式
+注意：移动端协议`file:///`仅支持SPA模式开发，假如执行类似`this.$router.go(0)`或`window.location.href=...`会报`Application Error`的错误
