@@ -14,7 +14,7 @@
 - [组件缓存](指南/组件缓存)
 - [el-select下拉列表引发的性能问题](指南/el-select下拉列表引发的性能问题)
 - [浏览器关闭清空token](指南/浏览器关闭清空token)
-- [vue.config.js配置说明](指南/vue.config.js配置说明)
+- [vue.config.js配置说明（分模块分项目打包）](指南/vue.config.js配置说明)
 
 #### 移动端
 - [Cordova Support打包配置](Cordova Support打包配置)
